@@ -5,6 +5,7 @@ Fine-tuned **DistilBERT** text classifier for [r/bangtan](https://www.reddit.com
 Design notes and edge-case rules: [`planning.md`](planning.md)  
 Training notebook: [`ai201_project3_takemeter_starter_clean.ipynb`](ai201_project3_takemeter_starter_clean.ipynb)  
 Metrics export: [`evaluation_results.json`](evaluation_results.json)
+Video: [Youtube Link](https://youtu.be/AeJv_1WhXKY)
 
 ---
 
