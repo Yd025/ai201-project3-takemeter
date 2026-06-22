@@ -199,8 +199,6 @@ Examples from the test set (predicted label and confidence from Colab Section 4 
 
 ## Spec Reflection
 
-**How the spec helped:** Requiring a written `planning.md` *before* labeling forced me to define song-vs-album decision rules early. That made Groq baseline prompts accurate even when DistilBERT struggled.
-
 **Where implementation diverged:** The spec suggests fine-tuning should beat the baseline; mine did not. I kept the honest comparison rather than tuning hyperparameters until numbers looked better, because the failure itself shows the labels are hard and the dataset is small. I also split **thoughts** twice (member → song/album) which increased label precision but reduced examples per class — especially **news** (8 total, 1 in test).
 
 ---
@@ -212,36 +210,3 @@ Examples from the test set (predicted label and confidence from Colab Section 4 
 2. **Baseline (Colab only):** Groq (`llama-3.3-70b-versatile`) was used only for the **zero-shot baseline** on the test set — the same labels and definitions as in `planning.md`, separate from training labels.
 
 3. **Colab notebook:** The Groq classification prompt in Section 5 mirrors my written label definitions for a fair baseline comparison.
-
----
-
-## Repo Structure
-
-```
-├── README.md
-├── planning.md
-├── evaluation_results.json
-├── confusion_matrix.png          ← add from Colab if not committed yet
-├── data/arirang_comments.csv
-├── ai201_project3_takemeter_starter_clean.ipynb
-└── scripts/
-    └── collect_reddit_comments.py
-```
-
-### Re-collect comment text (labels unchanged)
-
-```bash
-python3 scripts/collect_reddit_comments.py --from-json-dir data/raw
-```
-
-This only re-exports comment text from saved Reddit JSON. Re-apply labels manually if you re-collect from scratch.
-
----
-
-## Demo Video
-
-Record a 3–5 minute walkthrough showing:
-- 3–5 posts classified by the **fine-tuned** model with label + confidence
-- One **correct** prediction narrated (e.g., a clear **question** or **news** post)
-- One **incorrect** prediction narrated (e.g., song vs album confusion)
-- Brief tour of this evaluation report and `evaluation_results.json`
