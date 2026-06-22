@@ -1,0 +1,13 @@
+{
+  "baseline_accuracy": 1.0,
+  "finetuned_accuracy": 0.6667,
+  "improvement": -0.3333,
+  "test_set_size": 57,
+  "label_map": {
+    "news": 0,
+    "question": 1,
+    "song_thoughts": 2,
+    "album_thoughts": 3
+  },
+  "model": "distilbert-base-uncased"
+}
